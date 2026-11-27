@@ -1,0 +1,21 @@
+PARTE I — QUESTÕES OBJETIVAS DE MÚLTIPLA ESCOLHA
+
+Questão 1
+Resposta: B) page.js (ou page.tsx)
+No App Router, a rota só fica acessível quando o diretório tem page.js ou page.tsx.
+
+Questão 2
+Resposta: A) "use client";
+No App Router o padrão é Server Component. useState e useEffect exigem a diretiva "use client" na primeira linha do arquivo.
+
+Questão 3
+Resposta: B) <Link href="..."> importado do pacote next/link.
+O Link do next/link troca de página sem recarregar o HTML e faz prefetch da rota em segundo plano.
+
+Questão 4
+Resposta: C) loading.js (ou loading.tsx)
+Esse arquivo reservado vira a barreira de Suspense da rota e mostra o esqueleto enquanto a página assíncrona resolve.
+
+Questão 5
+Resposta: A) "use server";
+A diretiva "use server" marca a função (ou o arquivo) como Server Action, executada no servidor e chamável a partir de formulário ou botão.

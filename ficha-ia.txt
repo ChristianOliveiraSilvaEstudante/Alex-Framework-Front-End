@@ -1,0 +1,24 @@
+Ficha de documentação de uso de IA
+
+A implementação foi feita com auxílio de IA no Cursor. Cada questão é uma rota do mesmo App Router.
+
+Questão 1 — app/cursos
+O id da URL é lido com await params. Se não existir no catálogo, a página chama notFound().
+Como verificar: /cursos/1, /cursos/2 e /cursos/3 mostram o curso. /cursos/999 cai na 404. O botão Recolher/Expandir continua no mesmo estado ao trocar de curso pelo Link.
+
+Questão 2 — app/projetos
+Nome com menos de 5 caracteres recebe borda de alerta, aria-invalid="true" e aria-describedby="nome-erro".
+A lista filtrada está dentro de useMemo com dependências [projetos, busca, areaFiltro].
+Como verificar: cadastrar um projeto, filtrar por nome e por área, recarregar a página e conferir a chave localStorage "projetos-ads".
+
+Questão 3 — app/dashboard
+O Bloco A espera 500 ms no próprio componente. O Bloco B espera 3 s dentro de Suspense, com fallback SkeletonEvasao. loading.js cobre a entrada na rota.
+Como verificar: ao abrir /dashboard, o Bloco A aparece com o esqueleto do Bloco B ainda na tela. O relatório de evasão entra depois, sem segurar o Bloco A.
+
+Questão 4 — app/ouvidoria
+A Server Action rejeita mensagem com menos de 10 caracteres e devolve { ok: false, erro }. Dado válido vai para um array em memória e chama revalidatePath("/ouvidoria").
+O formulário usa action + useActionState, sem recarregar o documento. Durante o envio o botão fica desabilitado com o texto "Registrando manifestação...".
+
+Questão 5 — app/portal e app/providers.js
+O provedor fica no layout raiz e só recebe children, então a página do portal continua Server Component. Os comunicados vêm de lib/comunicados.js, que importa "server-only".
+Como verificar a barreira: importar lib/comunicados.js em um arquivo "use client" faz o build falhar. Os botões da barra alternam alto contraste e fonte ampliada.

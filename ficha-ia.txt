@@ -1,3 +1,6 @@
+As fichas oficiais, uma por questão, estão em fichas/ficha-questao-01.pdf até fichas/ficha-questao-05.pdf.
+Este arquivo é só um resumo. Nas fichas oficiais: Christian de Oliveira Silva, R.A. 013677.
+
 Ficha de documentação de uso de IA
 
 A implementação foi feita com auxílio de IA no Cursor. Cada questão é uma rota do mesmo App Router.
